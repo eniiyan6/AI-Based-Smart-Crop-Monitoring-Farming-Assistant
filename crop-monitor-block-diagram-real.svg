@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2A6B4B"/>
+    </marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#B3261E"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="700" fill="#F6F8F5"/>
+  <text x="550" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#15251D">Crop Monitor: Block Diagram with Real Sensors (ESP32-S3)</text>
+
+  <text x="150" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#506258" letter-spacing="1">SENSORS</text>
+  <text x="950" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#506258" letter-spacing="1">OUTPUTS</text>
+
+  <!-- Sensors -->
+  <g font-size="14" fill="#15251D">
+    <rect x="30" y="90" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+    <text x="150" y="115" text-anchor="middle" font-weight="600">Capacitive soil moisture v1.2</text>
+    <text x="150" y="136" text-anchor="middle" font-size="12" fill="#506258">Analog out, 3.3V</text>
+
+    <rect x="30" y="168" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+    <text x="150" y="193" text-anchor="middle" font-weight="600">DHT22</text>
+    <text x="150" y="214" text-anchor="middle" font-size="12" fill="#506258">Air temperature + humidity</text>
+
+    <rect x="30" y="246" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+    <text x="150" y="271" text-anchor="middle" font-weight="600">Camera (OV2640 / OV5640)</text>
+    <text x="150" y="292" text-anchor="middle" font-size="12" fill="#506258">Leaf photo, on the S3 board</text>
+
+    <rect x="30" y="324" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+    <text x="150" y="349" text-anchor="middle" font-weight="600">Soil NPK probe (RS485)</text>
+    <text x="150" y="370" text-anchor="middle" font-size="12" fill="#506258">N, P, K in mg/kg (Modbus)</text>
+
+    <rect x="30" y="402" width="240" height="46" rx="6" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="150" y="430" text-anchor="middle" font-weight="600">MAX485 TTL-RS485 module</text>
+  </g>
+  <!-- probe to MAX485 -->
+  <line x1="150" y1="386" x2="150" y2="402" stroke="#2A6B4B" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- ESP32 -->
+  <rect x="390" y="90" width="320" height="500" rx="10" fill="#E4EEE7" stroke="#2A6B4B" stroke-width="2.5"/>
+  <text x="550" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#15251D">ESP32-S3 (with camera)</text>
+
+  <rect x="414" y="138" width="272" height="96" rx="6" fill="#FFFFFF" stroke="#2A6B4B" stroke-width="1.5"/>
+  <text x="550" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#2A6B4B">Edge AI (TFLite Micro)</text>
+  <g font-size="13" fill="#15251D">
+    <text x="432" y="186">• Leaf model: disease and deficiency</text>
+    <text x="432" y="206">• "Not a leaf" class, 80% confidence limit</text>
+    <text x="432" y="224">• Runs offline on the board</text>
+  </g>
+
+  <rect x="414" y="250" width="272" height="150" rx="6" fill="#FFFFFF" stroke="#2A6B4B" stroke-width="1.5"/>
+  <text x="550" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#2A6B4B">Rule engine (firmware)</text>
+  <g font-size="13" fill="#15251D">
+    <text x="432" y="298">• Moisture: irrigate below limit</text>
+    <text x="432" y="318">• Fungal risk: humidity + wet soil</text>
+    <text x="432" y="338">• NPK used only when soil is moist</text>
+    <text x="432" y="358">• Fuse soil NPK with leaf result</text>
+    <text x="432" y="378">• Build SMS text (EN / Tamil)</text>
+  </g>
+
+  <rect x="414" y="416" width="272" height="86" rx="6" fill="#FFFFFF" stroke="#2A6B4B" stroke-width="1.5"/>
+  <text x="550" y="440" text-anchor="middle" font-size="14" font-weight="700" fill="#2A6B4B">Interfaces</text>
+  <g font-size="12" fill="#15251D" font-family="Consolas, Menlo, monospace">
+    <text x="432" y="460">ADC1 (moisture)   1-wire (DHT22)</text>
+    <text x="432" y="478">UART (MAX485 + DE/RE pin)</text>
+    <text x="432" y="494">UART (SIM800L)   I2C (OLED)</text>
+  </g>
+
+  <text x="550" y="534" text-anchor="middle" font-size="12" fill="#506258">Camera pins are used internally,</text>
+  <text x="550" y="552" text-anchor="middle" font-size="12" fill="#506258">so check your board's free-pin map</text>
+  <text x="550" y="570" text-anchor="middle" font-size="12" fill="#506258">before assigning the rest.</text>
+
+  <!-- Outputs -->
+  <g font-size="14" fill="#15251D">
+    <rect x="830" y="90" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="1.5"/>
+    <text x="950" y="115" text-anchor="middle" font-weight="600">OLED 0.96" (SSD1306)</text>
+    <text x="950" y="136" text-anchor="middle" font-size="12" fill="#506258">Readings + top action</text>
+
+    <rect x="830" y="168" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="1.5"/>
+    <text x="950" y="193" text-anchor="middle" font-weight="600">SIM800L GSM module</text>
+    <text x="950" y="214" text-anchor="middle" font-size="12" fill="#506258">SMS to farmer's basic phone</text>
+
+    <rect x="830" y="246" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="1.5"/>
+    <text x="950" y="271" text-anchor="middle" font-weight="600">Wi-Fi access point</text>
+    <text x="950" y="292" text-anchor="middle" font-size="12" fill="#506258">Offline web page on a phone</text>
+
+    <rect x="830" y="324" width="240" height="62" rx="6" fill="#FFFFFF" stroke="#8F5A00" stroke-width="1.5"/>
+    <text x="950" y="349" text-anchor="middle" font-weight="600">Buzzer + LED</text>
+    <text x="950" y="370" text-anchor="middle" font-size="12" fill="#506258">Local alert (with resistor)</text>
+  </g>
+
+  <!-- Power -->
+  <text x="550" y="626" text-anchor="middle" font-size="13" font-weight="700" fill="#B3261E" letter-spacing="1">POWER</text>
+  <g font-size="13" fill="#15251D">
+    <rect x="30" y="610" width="260" height="62" rx="6" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.5"/>
+    <text x="160" y="636" text-anchor="middle" font-weight="600">9-24V supply or boost converter</text>
+    <text x="160" y="656" text-anchor="middle" font-size="12" fill="#506258">NPK probe (check its datasheet)</text>
+
+    <rect x="400" y="640" width="300" height="46" rx="6" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.5"/>
+    <text x="550" y="668" text-anchor="middle" font-weight="600">18650 cell + charger (+ solar optional)</text>
+
+    <rect x="810" y="610" width="260" height="62" rx="6" fill="#FFFFFF" stroke="#B3261E" stroke-width="1.5"/>
+    <text x="940" y="636" text-anchor="middle" font-weight="600">Separate 3.7-4.2V supply</text>
+    <text x="940" y="656" text-anchor="middle" font-size="12" fill="#506258">SIM800L needs about 2A peaks</text>
+  </g>
+
+  <!-- Arrows: sensors to ESP -->
+  <g stroke="#2A6B4B" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="270" y1="121" x2="390" y2="121"/>
+    <line x1="270" y1="199" x2="390" y2="199"/>
+    <line x1="270" y1="277" x2="390" y2="277"/>
+    <line x1="270" y1="425" x2="390" y2="425"/>
+  </g>
+  <g font-size="11" fill="#506258" font-family="Consolas, Menlo, monospace" text-anchor="middle">
+    <text x="330" y="113">ADC1</text>
+    <text x="330" y="191">1-wire</text>
+    <text x="330" y="269">camera bus</text>
+    <text x="330" y="417">UART</text>
+  </g>
+
+  <!-- Arrows: ESP to outputs -->
+  <g stroke="#2A6B4B" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="710" y1="121" x2="830" y2="121"/>
+    <line x1="710" y1="199" x2="830" y2="199"/>
+    <line x1="710" y1="277" x2="830" y2="277"/>
+    <line x1="710" y1="355" x2="830" y2="355"/>
+  </g>
+  <g font-size="11" fill="#506258" font-family="Consolas, Menlo, monospace" text-anchor="middle">
+    <text x="770" y="113">I2C</text>
+    <text x="770" y="191">UART</text>
+    <text x="770" y="269">Wi-Fi</text>
+    <text x="770" y="347">GPIO</text>
+  </g>
+
+  <!-- Power arrows -->
+  <g stroke="#B3261E" stroke-width="2" fill="none" marker-end="url(#p)">
+    <line x1="160" y1="610" x2="160" y2="450"/>
+    <line x1="550" y1="640" x2="550" y2="592"/>
+    <line x1="940" y1="610" x2="940" y2="390"/>
+  </g>
+</svg>
