@@ -55,7 +55,7 @@ Farmers often face delayed detection of crop issues and inefficient resource use
 ![Smart Agriculture System Block Diagram](<Smart Agriculture System Block Diagram.png>)
 
 ### Circuit Diagram (Cirkit Designer)
-![Circuit Diagram](<circuit_image.jpg>)
+![Circuit Diagram](<circuit_image.png>)
 
 > A full project presentation deck is also included in this repository: [`AI_Smart_Crop_Monitoring_Farming_Assistant_Updated.pptx`](<AI_Smart_Crop_Monitoring_Farming_Assistant_Updated.pptx>).
 
